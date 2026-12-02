@@ -12,11 +12,13 @@ wire [2:0] syndrome = {
 
 assign error = |syndrome;
 
+
 assign decoded_data = {
-    encoded_data[6] ^ (syndrome == 3'b111), 
-    encoded_data[5] ^ (syndrome == 3'b011),
-    encoded_data[4] ^ (syndrome == 3'b101), 
-    encoded_data[2] ^ (syndrome == 3'b110)
+    encoded_data[6] ^ (syndrome == 3'b111),
+    encoded_data[5] ^ (syndrome == 3'b110),
+    encoded_data[4] ^ (syndrome == 3'b101),
+    encoded_data[2] ^ (syndrome == 3'b011)
 };
+
 
 endmodule
